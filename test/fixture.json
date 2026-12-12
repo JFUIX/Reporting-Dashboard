@@ -1,0 +1,15 @@
+{
+  "version":1,
+  "project":{"id":"example-client","agency":"Example Studio","client":"Sample Store","website":"example.test","timezone":"UTC"},
+  "verification":{"at":"2026-01-12","precision":"day"},
+  "checklistNote":"Verified tasks count toward completion.",
+  "assessment":{"title":"Initial baseline","summary":"Technical checks are next."},
+  "reports":[{"name":"Search performance","scope":"Web search","current":{"start":"2026-01-01","end":"2026-01-07"},"previous":null,"metrics":[{"label":"Clicks","value":5,"unit":""}],"note":"One period available."}],
+  "comparisons":[{"title":"Impressions by market","rows":[{"label":"Market A","value":8},{"label":"Market B","value":2}],"caption":"One measured period."}],
+  "indexation":{"indexed":2,"excluded":3,"scope":"All known pages","reportDate":"2026-01-11","note":"Exclusions under review."},
+  "keywords":{"summary":"Sample tracking","markets":[{"name":"Market A","checked":1,"total":1,"positioned":1}],"positions":[{"term":"example keyword","market":"Market A","position":4}],"note":"Mobile search report."},
+  "issues":[{"title":"Broken link","status":"Open","next":"Verify the target.","resolved":false}],
+  "activities":[{"date":"2026-01-12","label":"Captured the baseline."}],
+  "milestones":[{"date":"2026-01-15","label":"Review site navigation."}],
+  "phases":[{"title":"Setup","sections":[{"id":"A","title":"Access","tasks":[{"id":"A01","title":"Confirm search access","status":"verified"},{"id":"A02","title":"Review settings","status":"pending"}]}]}]
+}

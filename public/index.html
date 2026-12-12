@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>SEO dashboard</title>
+<link rel="stylesheet" href="/style.css">
+<script src="/app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to dashboard</a>
+<header class="bar"><div class="wrap bar-inner"><a class="brand" href="#main" id="agency"></a><nav aria-label="Dashboard"><a href="#performance">Performance</a><a href="#work">Project status</a><a href="#checklist">Checklist</a></nav></div></header>
+<main class="wrap" id="main">
+<div class="hero">
+  <p class="eyebrow" id="website"></p>
+  <h1 id="client">SEO dashboard</h1>
+  <p id="snapshot" role="status">Loading verified snapshot…</p>
+</div>
+<noscript><p>Enable JavaScript to view the dashboard.</p></noscript>
+<div id="content" hidden>
+<section class="overview" aria-labelledby="overview-title">
+  <div class="card completion"><h2 id="overview-title">Verified completion</h2><strong id="percent" class="big"></strong><p id="completion-caption"></p><progress id="completion-bar" aria-labelledby="overview-title"></progress></div>
+  <div class="card"><h2>Overall assessment</h2><p id="assessment-title" class="assessment"></p><p id="assessment"></p></div>
+</section>
+<section aria-labelledby="phases-title"><h2 id="phases-title">Phase progress</h2><div id="phases" class="grid four"></div></section>
+<section id="performance" aria-labelledby="performance-title"><h2 id="performance-title">Search and traffic performance</h2><div id="metrics" class="grid two"></div><div id="charts" class="grid two spaced"></div></section>
+<section class="grid two" aria-label="Site and keyword coverage"><article class="card" id="indexation"><h2>Website indexation</h2></article><article class="card" id="keywords"><h2>UK and USA keyword research</h2></article></section>
+<section id="work" aria-labelledby="issues-title"><h2 id="issues-title">SEO issues and resolution</h2><div id="issues" class="card table-card"></div></section>
+<div class="grid two"><section class="card" id="activities"><h2>Recent verified activities</h2></section><section class="card" id="milestones"><h2>Upcoming milestones</h2></section></div>
+<section id="checklist" aria-labelledby="checklist-title"><h2 id="checklist-title">A–Z SEO checklist</h2><p id="checklist-note"></p><div class="controls"><label>Search tasks <input id="query" type="search" placeholder="Search task name or ID"></label><label>Status <select id="filter"><option value="">All statuses</option><option value="verified">Verified</option><option value="in-progress">In progress</option><option value="blocked">Blocked</option><option value="pending">Pending</option></select></label></div><p class="muted" id="match" role="status"></p><div id="sections"></div></section>
+</div>
+</main>
+<footer class="wrap" id="footer"></footer>
+</body>
+</html>

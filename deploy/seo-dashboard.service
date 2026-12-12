@@ -1,0 +1,21 @@
+[Unit]
+Description=Read-only SEO client dashboard
+After=network.target
+
+[Service]
+Type=simple
+User=seo-dashboard
+Group=seo-dashboard
+WorkingDirectory=/opt/seo-dashboard
+EnvironmentFile=/etc/seo-dashboard/dashboard.env
+ExecStart=/usr/bin/node /opt/seo-dashboard/server.mjs
+Restart=on-failure
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+CapabilityBoundingSet=CAP_NET_BIND_SERVICE
+AmbientCapabilities=CAP_NET_BIND_SERVICE
+
+[Install]
+WantedBy=multi-user.target

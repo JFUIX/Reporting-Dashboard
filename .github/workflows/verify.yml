@@ -1,0 +1,25 @@
+name: Verify dashboard
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - run: npm test
+      - name: Package source for deployment
+        run: tar -czf seo-dashboard.tar.gz public scripts server.mjs package.json deploy README.md
+      - uses: actions/upload-artifact@v6
+        with:
+          name: seo-dashboard
+          path: seo-dashboard.tar.gz
+          if-no-files-found: error

@@ -1,0 +1,52 @@
+name: Publish verified private dashboard
+on:
+  workflow_dispatch:
+permissions: {}
+concurrency:
+  group: private-pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read
+    environment: dashboard-snapshot
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - run: node scripts/private-pages.mjs build
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          SIGNED_SNAPSHOT: ${{ secrets.SIGNED_SNAPSHOT }}
+          REVIEWER_PUBLIC_KEY: ${{ vars.REVIEWER_PUBLIC_KEY }}
+          PROJECT_ID: ${{ vars.PROJECT_ID }}
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: release
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - run: node scripts/private-pages.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - uses: actions/deploy-pages@v4
+        id: deployment
