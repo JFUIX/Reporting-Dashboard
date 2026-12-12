@@ -11,6 +11,11 @@ export function reviewKeys(snapshot, previous) {
   for (const field of ['verification','assessment','reports','comparisons','indexation','keywords','issues','activities','milestones']) {
     if (!previous || canonical(previous[field]) !== canonical(snapshot[field])) changed.push(field);
   }
+  for (const section of snapshot.phases.flatMap(phase => phase.sections)) {
+    if (!Object.hasOwn(section, 'verifiedCount')) continue;
+    const prior = previous?.phases.flatMap(phase => phase.sections).find(item => item.id === section.id);
+    if (canonical(section) !== canonical(prior)) changed.push('section:' + section.id);
+  }
   return changed;
 }
 

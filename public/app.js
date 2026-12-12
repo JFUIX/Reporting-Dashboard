@@ -5,8 +5,9 @@ const number = new Intl.NumberFormat('en-GB', { maximumFractionDigits: 2 });
 const day = new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium', timeZone: 'UTC' });
 const fmtDay = value => day.format(new Date(value));
 const period = value => fmtDay(value.start) + ' – ' + fmtDay(value.end);
-const statuses = { verified: 'Verified', pending: 'Pending', blocked: 'Blocked', 'in-progress': 'In progress' };
-const count = tasks => tasks.filter(task => task.status === 'verified').length;
+const statuses = { verified: 'Verified', pending: 'Pending', blocked: 'Blocked', 'in-progress': 'In progress', incomplete: 'Not complete', unconfirmed: 'Status unavailable' };
+const count = section => section.verifiedCount ?? section.tasks.filter(task => task.status === 'verified').length;
+const countSections = sections => sections.reduce((total, section) => total + count(section), 0);
 
 function el(tag, content, className) {
   const node = document.createElement(tag);
@@ -160,7 +161,7 @@ function renderChecklist(data) {
   const details = data.phases.flatMap(phase => phase.sections.map(section => {
     const box = el('details');
     const summary = el('summary', section.id + ' · ' + section.title);
-    summary.append(el('small', count(section.tasks) + '/' + section.tasks.length));
+    summary.append(el('small', count(section) + '/' + section.tasks.length));
     const list = el('ul');
     box.append(summary, list);
     root.append(box);
@@ -196,8 +197,9 @@ function renderChecklist(data) {
 
 function render(data) {
   const { project, assessment, phases } = data;
-  const tasks = phases.flatMap(phase => phase.sections.flatMap(section => section.tasks));
-  const done = count(tasks);
+  const sections = phases.flatMap(phase => phase.sections);
+  const tasks = sections.flatMap(section => section.tasks);
+  const done = countSections(sections);
   document.title = project.client + ' · SEO dashboard';
   byId('agency').textContent = project.agency;
   byId('website').textContent = project.website;
@@ -213,7 +215,7 @@ function render(data) {
   byId('assessment').textContent = assessment.summary;
   for (const phase of phases) {
     const tasks = phase.sections.flatMap(section => section.tasks);
-    const done = count(tasks);
+    const done = countSections(phase.sections);
     const box = el('article', undefined, 'card');
     box.append(el('h3', phase.title), el('p', done + ' / ' + tasks.length + ' verified'),
       progress(done, tasks.length, phase.title));

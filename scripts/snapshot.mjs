@@ -2,7 +2,7 @@ import { createHash, createPrivateKey, createPublicKey, sign, verify } from 'nod
 import { readFile, stat } from 'node:fs/promises';
 
 export const sha256 = value => createHash('sha256').update(value).digest('hex');
-export const allowedStatuses = ['verified', 'in-progress', 'blocked', 'pending'];
+export const allowedStatuses = ['verified', 'in-progress', 'blocked', 'pending', 'incomplete', 'unconfirmed'];
 const hex = /^[a-f0-9]{64}$/;
 
 function requireValue(test, path) {
@@ -153,7 +153,8 @@ export function validateSnapshot(data, expected = {}) {
     object(phase, ['title','sections'], path);
     str(phase.title, path + '.title');
     list(phase.sections, path + '.sections', (section, sectionPath) => {
-      object(section, ['id','title','tasks'], sectionPath);
+      const hasCount = section && Object.hasOwn(section, 'verifiedCount');
+      object(section, hasCount ? ['id','title','tasks','verifiedCount'] : ['id','title','tasks'], sectionPath);
       requireValue(typeof section.id === 'string' && /^[A-Z]$/.test(section.id) && !letters.includes(section.id), sectionPath + '.id');
       letters += section.id;
       str(section.title, sectionPath + '.title');
@@ -164,6 +165,15 @@ export function validateSnapshot(data, expected = {}) {
         requireValue(allowedStatuses.includes(task.status), taskPath + '.status');
         total++;
       }, 1, 99);
+      const knownVerified = section.tasks.filter(task => task.status === 'verified').length;
+      const unknown = section.tasks.filter(task => task.status === 'unconfirmed').length;
+      if (hasCount) {
+        int(section.verifiedCount, sectionPath + '.verifiedCount');
+        requireValue(section.verifiedCount >= knownVerified && section.verifiedCount <= knownVerified + unknown,
+          sectionPath + '.verifiedCount conflicts with row statuses');
+      } else {
+        requireValue(unknown === 0, sectionPath + ' requires a verifiedCount for unconfirmed rows');
+      }
     }, 1, 26);
   }, 1, 26);
   requireValue(letters === [...letters].sort().join('') &&

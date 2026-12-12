@@ -62,7 +62,7 @@ tbody tr:last-child td,tbody tr:last-child th{border-bottom:0}
 td:first-child,tbody th{font-weight:650}
 .pill{display:inline-block;padding:.15rem .45rem;background:var(--pale);color:#184c3b;border-radius:.4rem;font-size:.77rem;font-weight:700}
 .pill.blocked,.pill.open{background:#f6ebdd;color:#75421e}
-.pill.pending{background:#edf0ee;color:#465650}
+.pill.pending,.pill.incomplete,.pill.unconfirmed{background:#edf0ee;color:#465650}
 .timeline{list-style:none;padding:0;margin:.55rem 0 0}
 .timeline li{padding:.55rem 0;border-top:1px solid var(--line)}
 .timeline time{display:block;font-size:.8rem;color:var(--muted)}

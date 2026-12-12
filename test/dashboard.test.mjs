@@ -138,3 +138,18 @@ test('private Pages refuses public repositories and packages only a verified dis
   assert.deepEqual(JSON.parse(await readFile(join(destination,'snapshot.json'))),fixture);
   await assert.rejects(readFile(join(destination,'server.mjs')), {code:'ENOENT'});
 });
+
+test('preserves authoritative section totals without inferring row states', () => {
+  const snapshot = structuredClone(fixture);
+  const section = snapshot.phases[0].sections[0];
+  section.tasks[0].status = 'unconfirmed';
+  section.tasks[1].status = 'unconfirmed';
+  assert.throws(() => validateSnapshot(snapshot), /requires a verifiedCount/);
+  section.verifiedCount = 1;
+  assert.equal(validateSnapshot(snapshot).phases[0].sections[0].verifiedCount,1);
+  section.verifiedCount = 3;
+  assert.throws(() => validateSnapshot(snapshot), /conflicts with row statuses/);
+  section.tasks[0].status = 'verified';
+  section.verifiedCount = 0;
+  assert.throws(() => validateSnapshot(snapshot), /conflicts with row statuses/);
+});
