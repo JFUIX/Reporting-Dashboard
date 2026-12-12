@@ -45,3 +45,7 @@ The existing SEO record is the authority. The reviewer prepares a client-facing 
 For a site without a trustworthy exact verification time, use a verification date with `precision: "day"`. For time-based snapshots use `precision: "second"` and an ISO 8601 timestamp with a UTC offset. A report’s previous period should be the same length and use the same reporting scope and metric definitions. Keep it null until comparable evidence exists.
 
 Use `test/fixture.json` as a structural example for a new client and keep client files outside source control. Local development uses the same authenticated routes on loopback HTTP with `DASHBOARD_DEV=1` and an unsigned candidate. Production always requires HTTPS and a valid signed envelope.
+
+## Private managed hosting
+
+The source repository includes a dependency-free Worker build for private managed hosting. The hosting checkout uses a private Site identity and a D1 binding named `DB`. With the host manifest installed, run `node scripts/build-sites.mjs` to package the same frontend and schema used by the dashboard elsewhere. Bootstrap and daily refreshes update the stored snapshot through the authenticated publisher endpoint. The update requires an ETag precondition and a publisher key, so viewer access grants no write permission. Keep the credential and the Site staging checkout outside the GitHub repository.
