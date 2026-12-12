@@ -19,6 +19,6 @@ if (!project) throw new Error('Cannot locate project validation settings.');
 await mkdir(source('dist/server'),{recursive:true});
 await mkdir(source('dist/.openai'),{recursive:true});
 await cp(source('.openai/hosting.json'),source('dist/.openai/hosting.json'));
-await cp(source('deploy/sites/drizzle'),source('dist/drizzle'),{recursive:true});
+await cp(source('deploy/sites/drizzle'),source('dist/.openai/drizzle'),{recursive:true});
 await writeFile(source('dist/server/index.js'),
   schema + '\n' + project + '\nconst assets = ' + JSON.stringify(assets) + ';\n' + await text('deploy/sites/worker.mjs'));
