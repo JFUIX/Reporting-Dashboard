@@ -153,3 +153,17 @@ test('preserves authoritative section totals without inferring row states', () =
   section.verifiedCount = 0;
   assert.throws(() => validateSnapshot(snapshot), /conflicts with row statuses/);
 });
+
+test('offline preview carries the same data and runs without external assets', async t => {
+  const { exportPreview } = await import('../scripts/offline-preview.mjs');
+  const root = await directory(t);
+  const input = await write(join(root,'candidate.json'),fixture);
+  const output = join(root,'preview.html');
+  await exportPreview(input,output);
+  const html = await readFile(output,'utf8');
+  const data = html.match(/<script id="report-data" type="application\/json">([^]*?)<\/script>/);
+  assert.deepEqual(JSON.parse(data[1]),fixture);
+  assert.doesNotMatch(html,/src="\/app\.js"|href="\/style\.css"|fetch\('\/snapshot\.json'/);
+  assert.match(html,/render\(JSON.parse\(document.getElementById\('report-data'\)/);
+  assert.ok(Buffer.byteLength(html)<50_000);
+});

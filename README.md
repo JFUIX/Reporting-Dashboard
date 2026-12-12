@@ -25,6 +25,14 @@ The personal source repository can run tests and produce the code archive. GitHu
 4. Generate an Ed25519 approval key pair on the reviewer’s system. Keep the private key there and install only the public key on the dashboard host. Follow the refresh workflow below to approve and install the first snapshot. The service must be able to read the signed snapshot and must have no write permission to it.
 5. Install the systemd unit in `/etc/systemd/system/` and run `systemctl daemon-reload` and `systemctl enable --now seo-dashboard`. The unit assumes Node is at `/usr/bin/node`. Test anonymous and incorrect credentials against both the HTML and JSON routes. Confirm 401, then confirm 200 and the expected verification date with an authorized viewer and a trusted certificate. Verify that write requests return 405. Never put passwords into URL query strings.
 
+## Daily checklist refresh
+
+Keep the existing SEO checklist and proof-of-work register as the source of verified changes. The dashboard reads one sanitized JSON snapshot. Update snapshot counts and metrics from documented evidence and use the source verification date. A checklist change needs a stable task ID or an explicit section count, with enough context to avoid counting a completed task twice. The expander will display unavailable row states when the source gives only section totals.
+
+For a private offline preview, run `node scripts/offline-preview.mjs CANDIDATE PREVIEW.html`. Replace the existing private preview and snapshot under the same file identities. Previously downloaded copies remain dated snapshots.
+
+Once private Pages is configured, the publish workflow can run after a reviewed, signed snapshot replaces the protected environment secret. Trigger it manually or emit a `repository_dispatch` event of type `verified-snapshot-updated` from the authorized private publisher. The event contains no report data or signing credentials. GitHub loads workflows for this event from the repository’s default branch.
+
 ## Refresh verified data
 
 The existing SEO record is the authority. The reviewer prepares a client-facing snapshot from evidence already recorded there. Use actual report windows and put the reporting cutoff and scope in the data. The reviewer must check that each figure, issue, milestone or status is appropriate for the client. A status of `verified` counts toward completion only after the individual task is documented. The signed envelope contains only the public-facing snapshot and hashes. Keep the register, source evidence, review excerpts, candidate snapshot and credentials out of Git.

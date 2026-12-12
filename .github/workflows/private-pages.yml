@@ -1,6 +1,8 @@
 name: Publish verified private dashboard
 on:
   workflow_dispatch:
+  repository_dispatch:
+    types: [verified-snapshot-updated]
 permissions: {}
 concurrency:
   group: private-pages
